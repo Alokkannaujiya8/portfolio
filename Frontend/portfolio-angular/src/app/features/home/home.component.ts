@@ -116,9 +116,12 @@ export class HomeComponent implements OnInit {
   }
 
   getFullUrl(relativePath: string): string {
-    if (!relativePath) return 'uploads/profile.jpg';
+    if (!relativePath) return 'assets/images/profile.jpg';
     if (relativePath.startsWith('http://') || relativePath.startsWith('https://')) return relativePath;
     const cleanPath = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
+    if (cleanPath === 'uploads/profile.jpg' || cleanPath === 'uploads/about.jpg') {
+      return 'assets/images/profile.jpg';
+    }
     return cleanPath;
   }
 

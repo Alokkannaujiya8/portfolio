@@ -67,7 +67,7 @@
         <div class="about-image-wrapper">
           <div class="rotated-border"></div>
           <img [src]="hero()?.imageUrl ? getFullUrl(hero().imageUrl) : 'assets/images/profile.jpg'" 
-               alt="Profile picture" class="profile-img" width="280" height="350" fetchpriority="high" onerror="this.src='assets/images/profile.jpg'" />
+               alt="Profile picture" class="profile-img" width="280" height="350" fetchpriority="high" onerror="this.onerror=null; this.src='assets/images/profile.jpg'" />
           
           <!-- Floating badge: Projects Done (Top-Right) -->
           <div class="floating-badge-card projects-badge">

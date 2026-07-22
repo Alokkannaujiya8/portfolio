@@ -51,7 +51,8 @@ public static class DbSeeder
         }
 
         // 3. Seed Hero
-        if (!context.Heroes.Any())
+        var hero = context.Heroes.FirstOrDefault();
+        if (hero == null)
         {
             context.Heroes.Add(new Hero
             {
@@ -63,22 +64,33 @@ public static class DbSeeder
                 SecondaryButtonText = "Contact Me"
             });
         }
+        else
+        {
+            hero.ImageUrl = "uploads/profile.jpg";
+            context.Heroes.Update(hero);
+        }
 
         // 4. Seed About
-        if (!context.Abouts.Any())
+        var about = context.Abouts.FirstOrDefault();
+        if (about == null)
         {
             context.Abouts.Add(new About
             {
                 Title = "About Me",
                 Subtitle = "Designing and building scalable enterprise web applications",
                 Description = "Motivated ASP.NET Developer with 8 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.",
-                ImageUrl = "uploads/about.jpg",
+                ImageUrl = "uploads/profile.jpg",
                 Location = "New Delhi",
                 Email = "alokkanojiya96@gmail.com",
                 Phone = "8299078491",
                 ExperienceYears = 0,
                 ProjectsCompleted = 3
             });
+        }
+        else
+        {
+            about.ImageUrl = "uploads/profile.jpg";
+            context.Abouts.Update(about);
         }
 
         // 5. Seed Projects

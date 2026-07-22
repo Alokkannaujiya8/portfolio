@@ -94,6 +94,12 @@ public static class DbSeeder
         }
 
         // 5. Seed Projects
+        var chatProject = context.Projects.FirstOrDefault(p => p.Title == "Real-Time Chat Application");
+        if (chatProject != null)
+        {
+            context.Projects.Remove(chatProject);
+        }
+
         if (!context.Projects.Any())
         {
             context.Projects.AddRange(new List<Project>
@@ -111,24 +117,13 @@ public static class DbSeeder
                 },
                 new Project
                 {
-                    Title = "Real-Time Chat Application",
-                    Description = "Built a real-time chat application with one-to-one and group messaging functionality. Implemented JWT Authentication, SignalR, and SQL Server for secure communication and message storage. Followed Clean Architecture and developed REST APIs for scalable and maintainable backend services.",
-                    ImageUrl = "uploads/projects/chat.jpg",
-                    ProjectUrl = "https://chat.example.com",
-                    GithubUrl = "https://github.com/Alokkannaujiya8",
-                    Technologies = "ASP.NET Core Web API, Angular, SignalR, SQL Server",
-                    DisplayOrder = 2,
-                    IsFeatured = true
-                },
-                new Project
-                {
                     Title = "E-Commerce Management System",
                     Description = "Developed product listing, cart, and order management modules. Implemented lazy loading, route guards, and REST APIs for product and order operations.",
                     ImageUrl = "uploads/projects/ecommerce.jpg",
                     ProjectUrl = "https://ecommerce.example.com",
                     GithubUrl = "https://github.com/Alokkannaujiya8",
                     Technologies = "Angular, TypeScript, ASP.NET Core Web API, SQL Server",
-                    DisplayOrder = 3,
+                    DisplayOrder = 2,
                     IsFeatured = true
                 }
             });

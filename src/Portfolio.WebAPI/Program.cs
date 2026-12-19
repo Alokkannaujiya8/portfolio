@@ -199,7 +199,12 @@ app.UseStaticFiles(new StaticFileOptions
     OnPrepareResponse = ctx =>
     {
         var path = ctx.File.PhysicalPath;
-        if (path != null && !path.EndsWith("index.html", StringComparison.OrdinalIgnoreCase))
+        var requestPath = ctx.Context.Request.Path.Value ?? string.Empty;
+        if (requestPath.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Context.Response.Headers["Cache-Control"] = "no-cache, must-revalidate";
+        }
+        else if (path != null && !path.EndsWith("index.html", StringComparison.OrdinalIgnoreCase))
         {
             ctx.Context.Response.Headers["Cache-Control"] = "public, max-age=31536000, immutable";
         }

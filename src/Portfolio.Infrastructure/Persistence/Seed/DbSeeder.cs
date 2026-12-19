@@ -64,7 +64,7 @@ public static class DbSeeder
                 SecondaryButtonText = "Contact Me"
             });
         }
-        else
+        else if (string.IsNullOrWhiteSpace(hero.ImageUrl))
         {
             hero.ImageUrl = "uploads/Alok.jpeg";
             context.Heroes.Update(hero);
@@ -89,9 +89,21 @@ public static class DbSeeder
         }
         else
         {
-            about.ImageUrl = "uploads/Alok.jpeg";
-            about.Description = "Motivated ASP.NET Developer with 11 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.";
-            context.Abouts.Update(about);
+            var changed = false;
+            if (string.IsNullOrWhiteSpace(about.ImageUrl))
+            {
+                about.ImageUrl = "uploads/Alok.jpeg";
+                changed = true;
+            }
+            if (string.IsNullOrWhiteSpace(about.Description))
+            {
+                about.Description = "Motivated ASP.NET Developer with 11 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.";
+                changed = true;
+            }
+            if (changed)
+            {
+                context.Abouts.Update(about);
+            }
         }
 
         // 5. Seed Projects

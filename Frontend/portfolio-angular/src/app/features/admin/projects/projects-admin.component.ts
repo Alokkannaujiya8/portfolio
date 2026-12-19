@@ -41,7 +41,16 @@ export class ProjectsAdminComponent implements OnInit {
 
   onNewProject() {
     this.editId.set(null);
-    this.projectForm.reset({ displayOrder: 0, isFeatured: false });
+    this.projectForm.reset({
+      title: '',
+      description: '',
+      imageUrl: '',
+      projectUrl: '',
+      githubUrl: '',
+      technologies: '',
+      displayOrder: 0,
+      isFeatured: false
+    });
     this.isFormVisible.set(true);
   }
 
@@ -58,7 +67,17 @@ export class ProjectsAdminComponent implements OnInit {
   onSubmit() {
     if (this.projectForm.invalid) return;
 
-    const payload = this.projectForm.value;
+    const raw = this.projectForm.value;
+    const payload = {
+      title: raw.title ?? '',
+      description: raw.description ?? '',
+      imageUrl: raw.imageUrl ?? '',
+      projectUrl: raw.projectUrl ?? '',
+      githubUrl: raw.githubUrl ?? '',
+      technologies: raw.technologies ?? '',
+      displayOrder: raw.displayOrder ?? 0,
+      isFeatured: raw.isFeatured ?? false
+    };
     const id = this.editId();
 
     if (id) {
@@ -69,7 +88,7 @@ export class ProjectsAdminComponent implements OnInit {
           this.isFormVisible.set(false);
           this.loadProjects();
         },
-        error: () => this.snackBar.open('Failed to update project.', 'Close', { duration: 3000 })
+        error: (err) => this.snackBar.open(this.extractErrorMessage(err, 'Failed to update project.'), 'Close', { duration: 4000 })
       });
     } else {
       this.dataService.createProject(payload).subscribe({
@@ -78,9 +97,17 @@ export class ProjectsAdminComponent implements OnInit {
           this.isFormVisible.set(false);
           this.loadProjects();
         },
-        error: () => this.snackBar.open('Failed to create project.', 'Close', { duration: 3000 })
+        error: (err) => this.snackBar.open(this.extractErrorMessage(err, 'Failed to create project.'), 'Close', { duration: 4000 })
       });
     }
+  }
+
+  private extractErrorMessage(err: any, fallback: string): string {
+    if (err?.error?.errors) {
+      const messages = Object.values(err.error.errors).flat().filter(Boolean);
+      if (messages.length > 0) return messages.join(' ');
+    }
+    return err?.error?.title || err?.error?.detail || fallback;
   }
 
   onDelete(id: string) {

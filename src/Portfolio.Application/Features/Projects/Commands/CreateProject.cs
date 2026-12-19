@@ -11,10 +11,10 @@ public record CreateProjectCommand : IRequest<ProjectDto>
 {
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public string ImageUrl { get; set; } = string.Empty;
-    public string ProjectUrl { get; set; } = string.Empty;
-    public string GithubUrl { get; set; } = string.Empty;
-    public string Technologies { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; } = string.Empty;
+    public string? ProjectUrl { get; set; } = string.Empty;
+    public string? GithubUrl { get; set; } = string.Empty;
+    public string? Technologies { get; set; } = string.Empty;
     public int DisplayOrder { get; set; }
     public bool IsFeatured { get; set; }
 }
@@ -45,10 +45,10 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         {
             Title = request.Title,
             Description = request.Description,
-            ImageUrl = request.ImageUrl,
-            ProjectUrl = request.ProjectUrl,
-            GithubUrl = request.GithubUrl,
-            Technologies = request.Technologies,
+            ImageUrl = request.ImageUrl ?? string.Empty,
+            ProjectUrl = request.ProjectUrl ?? string.Empty,
+            GithubUrl = request.GithubUrl ?? string.Empty,
+            Technologies = request.Technologies ?? string.Empty,
             DisplayOrder = request.DisplayOrder,
             IsFeatured = request.IsFeatured
         };

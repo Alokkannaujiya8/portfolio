@@ -13,10 +13,10 @@ public record UpdateProjectCommand : IRequest<ProjectDto>
     public Guid Id { get; set; }
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public string ImageUrl { get; set; } = string.Empty;
-    public string ProjectUrl { get; set; } = string.Empty;
-    public string GithubUrl { get; set; } = string.Empty;
-    public string Technologies { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; } = string.Empty;
+    public string? ProjectUrl { get; set; } = string.Empty;
+    public string? GithubUrl { get; set; } = string.Empty;
+    public string? Technologies { get; set; } = string.Empty;
     public int DisplayOrder { get; set; }
     public bool IsFeatured { get; set; }
 }
@@ -52,10 +52,10 @@ public class UpdateProjectCommandHandler : IRequestHandler<UpdateProjectCommand,
 
         project.Title = request.Title;
         project.Description = request.Description;
-        project.ImageUrl = request.ImageUrl;
-        project.ProjectUrl = request.ProjectUrl;
-        project.GithubUrl = request.GithubUrl;
-        project.Technologies = request.Technologies;
+        project.ImageUrl = request.ImageUrl ?? string.Empty;
+        project.ProjectUrl = request.ProjectUrl ?? string.Empty;
+        project.GithubUrl = request.GithubUrl ?? string.Empty;
+        project.Technologies = request.Technologies ?? string.Empty;
         project.DisplayOrder = request.DisplayOrder;
         project.IsFeatured = request.IsFeatured;
         project.ModifiedAt = DateTime.UtcNow;

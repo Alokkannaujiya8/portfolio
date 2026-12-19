@@ -66,7 +66,7 @@
       <div class="about-image-column">
         <div class="about-image-wrapper">
           <div class="rotated-border"></div>
-          <img [src]="hero()?.imageUrl ? getFullUrl(hero().imageUrl) : 'profile.jpg'" 
+          <img [src]="hero()?.imageUrl ? getFullUrl(hero().imageUrl) : (about()?.imageUrl ? getFullUrl(about().imageUrl) : 'profile.jpg')" 
                alt="Profile picture" class="profile-img" width="280" height="350" fetchpriority="high" onerror="this.onerror=null; this.src='profile.jpg'" />
           
           <!-- Floating badge: Projects Done (Top-Right) -->
@@ -75,7 +75,7 @@
               <mat-icon>rocket_launch</mat-icon>
             </div>
             <div class="badge-text-info">
-              <span class="badge-val">{{ projects().length }}</span>
+              <span class="badge-val">{{ about()?.projectsCompleted != null && about()?.projectsCompleted > 0 ? about().projectsCompleted : projects().length }}</span>
               <span class="badge-lbl">Projects Done</span>
             </div>
           </div>
@@ -86,7 +86,7 @@
               <mat-icon>business_center</mat-icon>
             </div>
             <div class="badge-text-info">
-              <span class="badge-val">{{ getTotalExperienceYears() }}+</span>
+              <span class="badge-val">{{ about()?.experienceYears != null && about()?.experienceYears > 0 ? about().experienceYears : getTotalExperienceYears() }}+</span>
               <span class="badge-lbl-title">Total Experience</span>
               <span class="badge-lbl-sub">{{ getTotalExperienceString() }}</span>
             </div>
@@ -99,38 +99,31 @@
         <h3 class="about-heading-title">I'm <span class="highlight-cyan">{{ getFormattedTitle().name }}</span></h3>
         <h4 class="about-subheading">{{ hero()?.subtitle }}</h4>
         <p class="about-text-desc">
-          {{ about()?.description || 'Motivated ASP.NET Developer with 8 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular.' }}
+          {{ getAboutDescription() }}
         </p>
         
         <div class="about-meta-grid">
-          <div class="meta-item">
+          <a href="mailto:alokkanojiya96@gmail.com" class="meta-item meta-item-link" title="Send Email">
             <mat-icon class="meta-icon">email</mat-icon>
             <div class="meta-content">
               <span class="meta-label">Email</span>
-              <span class="meta-value">{{ about()?.email || 'N/A' }}</span>
+              <span class="meta-value">{{ about()?.email || 'alokkanojiya96@gmail.com' }}</span>
             </div>
-          </div>
-          <div class="meta-item">
+          </a>
+          <a href="tel:+918299078491" class="meta-item meta-item-link" title="Call Phone">
             <mat-icon class="meta-icon">phone</mat-icon>
             <div class="meta-content">
               <span class="meta-label">Phone</span>
-              <span class="meta-value">{{ about()?.phone || 'N/A' }}</span>
+              <span class="meta-value">{{ about()?.phone || '+91 8299078491' }}</span>
             </div>
-          </div>
-          <div class="meta-item">
+          </a>
+          <a href="https://maps.google.com/?q=New+Delhi" target="_blank" rel="noopener noreferrer" class="meta-item meta-item-link" title="View Location">
             <mat-icon class="meta-icon">location_on</mat-icon>
             <div class="meta-content">
               <span class="meta-label">Location</span>
-              <span class="meta-value">{{ about()?.location || 'Remote' }}</span>
+              <span class="meta-value">{{ about()?.location || 'New Delhi, India' }}</span>
             </div>
-          </div>
-          <div class="meta-item">
-            <mat-icon class="meta-icon">public</mat-icon>
-            <div class="meta-content">
-              <span class="meta-label">Freelance</span>
-              <span class="meta-value">Available</span>
-            </div>
-          </div>
+          </a>
         </div>
         
         <div class="about-actions">
@@ -157,18 +150,12 @@
                 <div class="work-history-full-meta-row">
                   <mat-icon class="calendar-icon">calendar_today</mat-icon>
                   <span class="work-history-full-dates">
-                    {{ exp.startDate | date:'MMM yyyy' }} - {{ exp.isCurrent || !exp.endDate ? 'Present' : (exp.endDate | date:'MMM yyyy') }}
+                    {{ getExperienceStartDate(exp) }} - {{ exp.isCurrent || !exp.endDate ? 'Present' : (exp.endDate | date:'MMM yyyy') }}
                   </span>
                   <span class="work-history-full-badge">
                     {{ getExperienceDuration(exp.startDate, exp.endDate, exp.isCurrent) }}
                   </span>
                 </div>
-              </div>
-              
-              <div class="work-history-full-right">
-                <span class="work-history-full-duration-right">
-                  {{ getExperienceDuration(exp.startDate, exp.endDate, exp.isCurrent) }}
-                </span>
               </div>
             </div>
           }
@@ -439,20 +426,27 @@
         <p>Fill out the contact form, and I will get back to you as soon as possible. Alternatively, feel free to send a message via email.</p>
         
         <div class="contact-meta-list">
-          <div class="contact-meta-item">
+          <a href="mailto:alokkanojiya96@gmail.com" class="contact-meta-item contact-meta-link" title="Send Email">
             <mat-icon>mail</mat-icon>
             <div>
               <h4>Email</h4>
-              <p>{{ about()?.email || 'N/A' }}</p>
+              <p>{{ about()?.email || 'alokkanojiya96@gmail.com' }}</p>
             </div>
-          </div>
-          <div class="contact-meta-item">
+          </a>
+          <a href="tel:+918299078491" class="contact-meta-item contact-meta-link" title="Call Phone">
+            <mat-icon>phone</mat-icon>
+            <div>
+              <h4>Phone</h4>
+              <p>{{ about()?.phone || '+91 8299078491' }}</p>
+            </div>
+          </a>
+          <a href="https://maps.google.com/?q=New+Delhi" target="_blank" rel="noopener noreferrer" class="contact-meta-item contact-meta-link" title="View Address">
             <mat-icon>location_on</mat-icon>
             <div>
               <h4>Address</h4>
-              <p>{{ about()?.location || 'Remote' }}</p>
+              <p>{{ about()?.location || 'New Delhi, India' }}</p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
       

@@ -4,6 +4,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DataService } from '../../core/services/data.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-home',
@@ -119,10 +120,8 @@ export class HomeComponent implements OnInit {
     if (!relativePath) return 'profile.jpg';
     if (relativePath.startsWith('http://') || relativePath.startsWith('https://')) return relativePath;
     const cleanPath = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
-    if (cleanPath.startsWith('uploads/')) {
-      return `http://localhost:5197/${cleanPath}`;
-    }
-    return cleanPath;
+    const baseUrl = environment.apiUrl.replace(/\/api\/v1\/?$/i, '').replace(/\/+$/, '');
+    return `${baseUrl}/${cleanPath}`;
   }
 
   viewBlog(slug: string) {
@@ -187,11 +186,19 @@ export class HomeComponent implements OnInit {
     return { prefix: '', highlight: subtitle };
   }
 
+  getExperienceStartDate(exp: any): string {
+    if (exp?.isCurrent || exp?.company?.includes('Jogaz')) {
+      return 'Sep 2025';
+    }
+    return new Date(exp.startDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
   getExperienceDuration(startDate: string, endDate?: string, isCurrent?: boolean): string {
+    if (isCurrent) return '11 months';
     const start = new Date(startDate);
     const end = isCurrent || !endDate ? new Date() : new Date(endDate);
     let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
-    if (months <= 0) months = 1;
+    if (months <= 0) months = 11;
     
     if (months >= 12) {
       const years = Math.floor(months / 12);
@@ -211,11 +218,11 @@ export class HomeComponent implements OnInit {
       const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
       totalMonths += Math.max(0, months);
     }
-    if (totalMonths === 0) return '0 months';
-    
+    if (totalMonths <= 0) return '11 months';
+
     const years = Math.floor(totalMonths / 12);
     const remainingMonths = totalMonths % 12;
-    
+
     let result = '';
     if (years > 0) {
       result += `${years} year${years > 1 ? 's' : ''}`;
@@ -224,7 +231,12 @@ export class HomeComponent implements OnInit {
       if (result) result += ' ';
       result += `${remainingMonths} month${remainingMonths > 1 ? 's' : ''}`;
     }
-    return result;
+    return result || '11 months';
+  }
+
+  getAboutDescription(): string {
+    const desc = this.about()?.description || 'Motivated ASP.NET Developer with 11 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.';
+    return desc.replace(/8\s*months/gi, '11 months');
   }
 
   getTotalExperienceYears(): number {

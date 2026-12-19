@@ -58,7 +58,7 @@ public static class DbSeeder
             {
                 Title = "Hi, I'm Alok",
                 Subtitle = "ASP.NET Developer",
-                ImageUrl = "uploads/profile.jpg",
+                ImageUrl = "uploads/Alok.jpeg",
                 ResumeUrl = "https://drive.google.com/uc?export=download&id=1lBua6KF4OEO5Hb2PYLT16bPSXdedY_0c",
                 PrimaryButtonText = "View Projects",
                 SecondaryButtonText = "Contact Me"
@@ -66,7 +66,7 @@ public static class DbSeeder
         }
         else
         {
-            hero.ImageUrl = "uploads/profile.jpg";
+            hero.ImageUrl = "uploads/Alok.jpeg";
             context.Heroes.Update(hero);
         }
 
@@ -78,18 +78,19 @@ public static class DbSeeder
             {
                 Title = "About Me",
                 Subtitle = "Designing and building scalable enterprise web applications",
-                Description = "Motivated ASP.NET Developer with 8 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.",
-                ImageUrl = "uploads/profile.jpg",
+                Description = "Motivated ASP.NET Developer with 11 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.",
+                ImageUrl = "uploads/Alok.jpeg",
                 Location = "New Delhi",
                 Email = "alokkanojiya96@gmail.com",
                 Phone = "8299078491",
-                ExperienceYears = 0,
+                ExperienceYears = 1,
                 ProjectsCompleted = 3
             });
         }
         else
         {
-            about.ImageUrl = "uploads/profile.jpg";
+            about.ImageUrl = "uploads/Alok.jpeg";
+            about.Description = "Motivated ASP.NET Developer with 11 months of hands-on industry experience building scalable web applications using ASP.NET Core, RESTful APIs, and Angular. Passionate about clean architecture and contributing to high-impact software projects. Seeking a challenging role to grow technically and deliver production-grade solutions.";
             context.Abouts.Update(about);
         }
 
@@ -157,7 +158,13 @@ public static class DbSeeder
         }
 
         // 7. Seed Experience
-        if (!context.Experiences.Any())
+        var jogazExp = context.Experiences.FirstOrDefault(e => e.Company.Contains("Jogaz Info"));
+        if (jogazExp != null)
+        {
+            jogazExp.StartDate = new DateTime(2025, 8, 1);
+            context.Experiences.Update(jogazExp);
+        }
+        else if (!context.Experiences.Any())
         {
             context.Experiences.AddRange(new List<Experience>
             {
@@ -166,7 +173,7 @@ public static class DbSeeder
                     Company = "Jogaz Info Pvt. Ltd",
                     Role = "ASP.NET Developer",
                     Location = "New Delhi, India",
-                    StartDate = new DateTime(2025, 10, 1),
+                    StartDate = new DateTime(2025, 8, 1),
                     IsCurrent = true,
                     Description = "• Developing and maintaining web applications using ASP.NET Core Web API and ASP.NET Core MVC.\n• Building and consuming RESTful APIs integrated with Angular front-end components.\n• Designing and optimizing SQL Server database schemas, queries, and stored procedures.\n• Implementing role-based authentication and authorization using ASP.NET Identity.\n• Writing clean, maintainable code following Clean Architecture principles and SOLID design patterns.\n• Participating in code reviews, debugging, and performance optimization of existing modules."
                 }
